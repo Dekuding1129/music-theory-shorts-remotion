@@ -2,23 +2,28 @@
   "name": "music-theory-shorts-remotion",
   "version": "1.0.0",
   "private": true,
-  "description": "A Remotion animated YouTube Short teaching five beginner music theory terms.",
+  "description": "17 character-animated scenes explaining five music theory pairs, one topic at a time.",
   "scripts": {
     "start": "remotion studio",
     "build": "remotion render src/index.ts MusicTheoryShorts out/music-theory-shorts.mp4",
     "render:scene": "remotion still src/index.ts Scene1 out/scene-1.png --frame=45",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "render:rig": "remotion still scripts/preview-rig.tsx RigPreview out/rig.png --frame=35",
+    "audio:generate": "python3 scripts/generate-audio.py",
+    "rig:generate": "python3 scripts/rig-character.py"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
     "@remotion/player": "^4.0.0",
-    "remotion": "^4.0.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "tsx": "^4.23.13",
     "typescript": "^5.7.2"
   }
 }

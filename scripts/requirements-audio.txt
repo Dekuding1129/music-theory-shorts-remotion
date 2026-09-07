@@ -1,0 +1,6 @@
+# Python >=3.11. Install in a venv: python -m pip install -r scripts/requirements-audio.txt
+edge-tts==7.2.8
+numpy==2.4.6
+imageio-ffmpeg==0.6.0
+# Only needed to regenerate the segmented character artwork:
+pillow==12.3.0
