@@ -28,8 +28,17 @@ function Character({x = 100, y = 1270, scale = 1, pose = 'point', expression = '
   const frame = useCurrentFrame(); const bob = Math.sin(frame / 12) * 2;
   const hand = pose === 'point' ? {transform: 'rotate(-16deg)', right: -115, top: 235, width: 150} : pose === 'explain' ? {transform: 'rotate(-35deg)', right: -110, top: 275, width: 130} : pose === 'wave' ? {transform: 'rotate(-48deg)', left: -72, top: 220, width: 120} : pose === 'excited' ? {transform: 'rotate(-65deg)', right: -84, top: 210, width: 100} : pose === 'think' ? {transform: 'rotate(-35deg)', right: 28, top: 230, width: 55} : {right: -40, top: 295, width: 65};
   const mouth = expression === 'sad' ? '⌣' : expression === 'surprised' ? 'o' : expression === 'think' ? '—' : '⌣';
+  const motion = pose === 'point'
+    ? `translateX(${Math.sin(frame / 9) * 4}px) rotate(${Math.sin(frame / 14) * 1.5}deg)`
+    : pose === 'explain'
+      ? `translateY(${Math.sin(frame / 8) * 4}px) rotate(${Math.sin(frame / 18) * 1.2}deg)`
+      : pose === 'wave'
+        ? `translateX(${Math.sin(frame / 5) * 5}px) rotate(${Math.sin(frame / 7) * 2.5}deg)`
+        : pose === 'excited'
+          ? `translateY(${Math.abs(Math.sin(frame / 6)) * -9}px) scale(${1 + Math.abs(Math.sin(frame / 6)) * 0.025})`
+          : `translateY(${Math.sin(frame / 15) * 2}px) rotate(${Math.sin(frame / 20) * 1}deg)`;
   return <div style={{position: 'absolute', left: x, top: y + bob, width: 300 * scale, height: 560 * scale, transform: `scale(${scale})`, transformOrigin: 'top left'}}>
-    <div style={{position: 'absolute', left: 0, top: 0, width: 285, height: 560, overflow: 'hidden', zIndex: 20, pointerEvents: 'none'}}><img src={staticFile('character.png')} alt="Animated character" style={{position: 'absolute', width: 228, maxWidth: 'none', left: 22, top: 0}} /></div>
+    <div style={{position: 'absolute', left: 0, top: 0, width: 285, height: 560, overflow: 'hidden', zIndex: 20, pointerEvents: 'none'}}><img src={staticFile('character.png')} alt="Animated character" style={{position: 'absolute', width: 228, maxWidth: 'none', left: 22, top: 0, transform: motion, transformOrigin: '50% 90%'}} /></div>
     <div style={{opacity: 0}}>
       <div style={{position: 'absolute', left: -8, top: 24, width: 165, height: 58, background: C.ink, borderRadius: '55% 45% 42% 35%', transform: 'rotate(-5deg)'}} />
       <div style={{position: 'absolute', left: 18, top: 34, width: 125, height: 48, background: C.ink, borderRadius: '45% 55% 35% 50%', transform: 'rotate(5deg)'}} />
