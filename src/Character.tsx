@@ -9,13 +9,19 @@ function Arm({side, angle, point}: {side: 'left'|'right'; angle:number; point:bo
   return <g transform={`rotate(${angle} ${x} 238)`} data-limb={side}>
     <g transform={`translate(${x} 238) scale(${side==='left'?-1:1} 1)`} stroke={ink} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round">
       <path d="M-10 -5 Q14 -12 26 15 L33 86 Q35 105 15 112 L-5 105 Q2 75 -11 32Z" fill="#242426"/>
-      <path d="M-3 98 L29 104 L25 117 L-5 112Z" fill="#292929"/>
-      <g transform="translate(10 116)">
-        {point ? <path d="M-10 1 Q-13 -6 -6 -6 L0 -2 L1 -22 Q5 -29 9 -22 L10 0 L19 2 Q25 6 19 19 L-1 23 Q-11 14 -10 1Z" fill={skin}/> : <>
-          <path d="M-10 2 L-17 -8 Q-18 -15 -12 -14 L-4 -4 L-3 -19 Q1 -26 5 -19 L7 -3 L10 -18 Q16 -22 18 -16 L18 0 L21 -9 Q28 -11 28 -3 L26 17 Q24 28 10 29 L-2 23Z" fill={skin}/>
-          <path d="M5 7 Q12 2 18 7" fill="none" strokeWidth={2.5}/>
+      {/* +Y follows the forearm outward. Wrist first, palm next, fingertips last.
+          Both hands inherit the arm mirror/rotation instead of pointing back into it. */}
+      <g transform="translate(10 116)" data-hand={point?'point':'open'}>
+        {point ? <>
+          <path d="M-9 -3 L9 -3 L12 10 L15 15 Q19 20 15 24 L8 28 L8 47 Q8 53 3 53 Q-2 53 -2 47 L-2 28 L-10 28 Q-18 26 -18 18 L-19 10 Q-18 6 -14 8 L-9 13 Z" fill={skin}/>
+          <path d="M-10 18 L1 20 M-10 24 L0 25" fill="none" strokeWidth={2.5}/>
+        </> : <>
+          <path d="M-9 -3 L9 -3 L12 11 L19 23 Q22 28 18 30 Q15 32 12 27 L10 23 L11 37 Q11 42 7 42 Q3 42 3 37 L2 27 L2 42 Q2 47 -2 47 Q-6 47 -6 42 L-6 27 L-8 39 Q-9 44 -13 42 Q-16 41 -15 36 L-13 20 L-20 16 Q-24 13 -23 9 Q-21 5 -18 7 L-11 12 Z" fill={skin}/>
+          <path d="M-9 18 Q-3 13 5 18" fill="none" strokeWidth={2.5}/>
         </>}
       </g>
+      {/* Draw the cuff over the wrist seam, never over the fingers. */}
+      <path d="M-3 98 L29 104 L25 117 L-5 112Z" fill="#292929"/>
     </g>
   </g>;
 }
