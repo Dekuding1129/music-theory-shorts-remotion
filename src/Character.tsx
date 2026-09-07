@@ -10,9 +10,10 @@ function Arm({side, angle}: {side: 'left'|'right'; angle:number}) {
     <g transform={`translate(${x} 238) scale(${side==='left'?-1:1} 1)`} stroke={ink} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round">
       <path d="M-10 -5 Q14 -12 26 15 L33 86 Q35 105 15 112 L-5 105 Q2 75 -11 32Z" fill="#242426"/>
       {/* Every gesture uses the same closed fist; only the arm moves. */}
-      <g transform="translate(10 116)" data-hand="fist">
-        <path d="M-10 -3 L9 -3 L11 4 Q18 5 19 12 L19 22 Q18 28 12 30 L-6 31 Q-15 30 -18 22 L-20 13 Q-20 7 -15 6 L-11 9 Z" fill={skin}/>
-        <path d="M-14 12 Q-8 8 -3 13 L2 17 Q4 21 0 23 Q-4 24 -8 19 L-13 17 M1 27 L1 23 M7 27 L7 23 M13 25 L13 21" fill="none" strokeWidth={2.5}/>
+      <g transform="translate(10 116)" data-hand="fist" strokeWidth={3.5}>
+        {/* Four rounded knuckles define the outline, not a featureless oval. */}
+        <path d="M-10 -3 L10 -3 L12 7 Q19 9 19 16 L19 25 Q19 31 14 31 Q10 31 10 28 Q10 33 5 33 Q1 33 1 29 Q1 34 -4 34 Q-9 34 -9 30 Q-9 33 -14 31 Q-19 29 -18 24 L-18 13 Q-18 7 -11 7 Z" fill={skin}/>
+        <path d="M-9 30 L-9 26 M1 29 L1 24 M10 28 L10 23" fill="none" strokeWidth={2.5}/>
       </g>
       <path d="M-3 98 L29 104 L25 117 L-5 112Z" fill="#292929" data-cuff="true"/>
     </g>

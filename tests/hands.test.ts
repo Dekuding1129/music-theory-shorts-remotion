@@ -14,7 +14,11 @@ test('both hands remain compact closed fists throughout every gesture',()=>{
     const hands=[...svg.matchAll(/<g transform="translate\(10 116\)"[^>]*>([\s\S]*?)<\/g>/g)];
     assert.equal(hands.length,2);
     for(const hand of hands){
-      const path=hand[1].match(/<path d="([^"]+)"/)![1];
+      const paths=[...hand[1].matchAll(/<path d="([^"]+)"/g)].map(p=>p[1]);
+      assert.equal(paths.length,2,'approved fist has only an outline and knuckle separators');
+      assert.doesNotMatch(hand[1],/data-thumb=/,'no separate thumb');
+      assert.match(paths[1],/^[ML\d\s.\-]+$/,'knuckle separators stay straight, without curled palm lines');
+      const path=paths[0];
       silhouettes.add(path);
       const values=path.match(/-?\d+(?:\.\d+)?/g)!.map(Number);
       const ys=values.filter((_,i)=>i%2===1);
