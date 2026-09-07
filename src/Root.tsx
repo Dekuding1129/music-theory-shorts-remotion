@@ -1,8 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, Composition, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Composition, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 const C = {
-  cream: '#F8F0DE', ink: '#161616', hoodie: '#242426', pants: '#343438', skin: '#FFC995', white: '#FFFDF7',
+  cream: '#FFF8E8', ink: '#161616', hoodie: '#242426', pants: '#343438', skin: '#FFC995', white: '#FFFDF7',
   coral: '#F28D73', yellow: '#F5C85B', blue: '#8DBED0', lilac: '#B8A5D6', green: '#9FC39B', shadow: '#E5D9C2',
 };
 const font = 'Arial, Helvetica, sans-serif';
@@ -29,14 +29,13 @@ function Character({x = 100, y = 1270, scale = 1, pose = 'point', expression = '
   const hand = pose === 'point' ? {transform: 'rotate(-16deg)', right: -115, top: 235, width: 150} : pose === 'explain' ? {transform: 'rotate(-35deg)', right: -110, top: 275, width: 130} : pose === 'wave' ? {transform: 'rotate(-48deg)', left: -72, top: 220, width: 120} : pose === 'excited' ? {transform: 'rotate(-65deg)', right: -84, top: 210, width: 100} : pose === 'think' ? {transform: 'rotate(-35deg)', right: 28, top: 230, width: 55} : {right: -40, top: 295, width: 65};
   const mouth = expression === 'sad' ? '⌣' : expression === 'surprised' ? 'o' : expression === 'think' ? '—' : '⌣';
   return <div style={{position: 'absolute', left: x, top: y + bob, width: 300 * scale, height: 560 * scale, transform: `scale(${scale})`, transformOrigin: 'top left'}}>
-    <div style={{position: 'absolute', left: 54, top: 520, width: 210, height: 22, borderRadius: '50%', background: C.shadow, transform: 'translateX(-8px)'}} />
-    <div style={{position: 'absolute', left: 74, top: 38, width: 155, height: 160, borderRadius: '48% 48% 46% 46%', background: C.skin, border: `8px solid ${C.ink}`, zIndex: 3}}>
+    <div style={{position: 'absolute', left: 0, top: 0, width: 285, height: 560, overflow: 'hidden', zIndex: 20, pointerEvents: 'none'}}><img src={staticFile('character.png')} alt="Animated character" style={{position: 'absolute', width: 228, maxWidth: 'none', left: 22, top: 0}} /></div>
+    <div style={{opacity: 0}}>
       <div style={{position: 'absolute', left: -8, top: 24, width: 165, height: 58, background: C.ink, borderRadius: '55% 45% 42% 35%', transform: 'rotate(-5deg)'}} />
       <div style={{position: 'absolute', left: 18, top: 34, width: 125, height: 48, background: C.ink, borderRadius: '45% 55% 35% 50%', transform: 'rotate(5deg)'}} />
       <div style={{position: 'absolute', left: 32, top: 82, width: 14, height: 28, borderRadius: 10, background: C.ink}} />
       <div style={{position: 'absolute', right: 32, top: 82, width: 14, height: 28, borderRadius: 10, background: C.ink}} />
       <div style={{position: 'absolute', left: 57, top: 126, fontFamily: font, fontSize: 31, fontWeight: 700, color: C.ink}}>{mouth}</div>
-    </div>
     <div style={{position: 'absolute', left: 48, top: 180, width: 210, height: 220, borderRadius: '35px 35px 50px 50px', background: C.hoodie, border: `8px solid ${C.ink}`, zIndex: 2}}>
       <div style={{position: 'absolute', left: 72, top: 0, width: 65, height: 42, borderRadius: '50%', border: `8px solid ${C.ink}`, borderBottom: 0}} />
       <div style={{position: 'absolute', left: 70, top: 45, width: 7, height: 57, background: C.ink, borderRadius: 5}} />
@@ -50,6 +49,7 @@ function Character({x = 100, y = 1270, scale = 1, pose = 'point', expression = '
     <div style={{position: 'absolute', left: 37, height: 30, borderRadius: 22, background: C.hoodie, border: `8px solid ${C.ink}`, ...hand}} />
     {pose === 'point' && <div style={{position: 'absolute', right: -118, top: 231, width: 34, height: 34, borderRadius: '50%', background: C.skin, border: `7px solid ${C.ink}`, zIndex: 4}} />}
     {pose === 'wave' && <div style={{position: 'absolute', left: -90, top: 195, width: 47, height: 50, borderRadius: '45%', background: C.skin, border: `7px solid ${C.ink}`, zIndex: 4}} />}
+    </div>
   </div>;
 }
 
