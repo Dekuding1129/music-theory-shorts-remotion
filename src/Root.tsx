@@ -31,8 +31,8 @@ function Character({x = 100, y = 1270, scale = 1, pose = 'point', expression = '
   return <div style={{position: 'absolute', left: x, top: y + bob, width: 300 * scale, height: 560 * scale, transform: `scale(${scale})`, transformOrigin: 'top left'}}>
     <div style={{position: 'absolute', left: 54, top: 520, width: 210, height: 22, borderRadius: '50%', background: C.shadow, transform: 'translateX(-8px)'}} />
     <div style={{position: 'absolute', left: 74, top: 38, width: 155, height: 160, borderRadius: '48% 48% 46% 46%', background: C.skin, border: `8px solid ${C.ink}`, zIndex: 3}}>
-      <div style={{position: 'absolute', left: -8, top: 24, width: 165, height: 80, background: C.ink, borderRadius: '55% 45% 42% 35%', transform: 'rotate(-5deg)'}} />
-      <div style={{position: 'absolute', left: 18, top: 34, width: 125, height: 65, background: C.ink, borderRadius: '45% 55% 35% 50%', transform: 'rotate(5deg)'}} />
+      <div style={{position: 'absolute', left: -8, top: 24, width: 165, height: 58, background: C.ink, borderRadius: '55% 45% 42% 35%', transform: 'rotate(-5deg)'}} />
+      <div style={{position: 'absolute', left: 18, top: 34, width: 125, height: 48, background: C.ink, borderRadius: '45% 55% 35% 50%', transform: 'rotate(5deg)'}} />
       <div style={{position: 'absolute', left: 32, top: 82, width: 14, height: 28, borderRadius: 10, background: C.ink}} />
       <div style={{position: 'absolute', right: 32, top: 82, width: 14, height: 28, borderRadius: 10, background: C.ink}} />
       <div style={{position: 'absolute', left: 57, top: 126, fontFamily: font, fontSize: 31, fontWeight: 700, color: C.ink}}>{mouth}</div>
