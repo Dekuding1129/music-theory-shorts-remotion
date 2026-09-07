@@ -4,24 +4,17 @@ import {motionFor} from './characterMotion';
 
 const ink = '#161616';
 const skin = '#FFC995';
-function Arm({side, angle, point}: {side: 'left'|'right'; angle:number; point:boolean}) {
+function Arm({side, angle}: {side: 'left'|'right'; angle:number}) {
   const x=side==='left'?86:200;
   return <g transform={`rotate(${angle} ${x} 238)`} data-limb={side}>
     <g transform={`translate(${x} 238) scale(${side==='left'?-1:1} 1)`} stroke={ink} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round">
       <path d="M-10 -5 Q14 -12 26 15 L33 86 Q35 105 15 112 L-5 105 Q2 75 -11 32Z" fill="#242426"/>
-      {/* +Y follows the forearm outward. Wrist first, palm next, fingertips last.
-          Both hands inherit the arm mirror/rotation instead of pointing back into it. */}
-      <g transform="translate(10 116)" data-hand={point?'point':'open'}>
-        {point ? <>
-          <path d="M-9 -3 L9 -3 L12 10 L15 15 Q19 20 15 24 L8 28 L8 47 Q8 53 3 53 Q-2 53 -2 47 L-2 28 L-10 28 Q-18 26 -18 18 L-19 10 Q-18 6 -14 8 L-9 13 Z" fill={skin}/>
-          <path d="M-10 18 L1 20 M-10 24 L0 25" fill="none" strokeWidth={2.5}/>
-        </> : <>
-          <path d="M-9 -3 L9 -3 L12 11 L19 23 Q22 28 18 30 Q15 32 12 27 L10 23 L11 37 Q11 42 7 42 Q3 42 3 37 L2 27 L2 42 Q2 47 -2 47 Q-6 47 -6 42 L-6 27 L-8 39 Q-9 44 -13 42 Q-16 41 -15 36 L-13 20 L-20 16 Q-24 13 -23 9 Q-21 5 -18 7 L-11 12 Z" fill={skin}/>
-          <path d="M-9 18 Q-3 13 5 18" fill="none" strokeWidth={2.5}/>
-        </>}
+      {/* Every gesture uses the same closed fist; only the arm moves. */}
+      <g transform="translate(10 116)" data-hand="fist">
+        <path d="M-10 -3 L9 -3 L11 4 Q18 5 19 12 L19 22 Q18 28 12 30 L-6 31 Q-15 30 -18 22 L-20 13 Q-20 7 -15 6 L-11 9 Z" fill={skin}/>
+        <path d="M-14 12 Q-8 8 -3 13 L2 17 Q4 21 0 23 Q-4 24 -8 19 L-13 17 M1 27 L1 23 M7 27 L7 23 M13 25 L13 21" fill="none" strokeWidth={2.5}/>
       </g>
-      {/* Draw the cuff over the wrist seam, never over the fingers. */}
-      <path d="M-3 98 L29 104 L25 117 L-5 112Z" fill="#292929"/>
+      <path d="M-3 98 L29 104 L25 117 L-5 112Z" fill="#292929" data-cuff="true"/>
     </g>
   </g>;
 }
@@ -39,8 +32,8 @@ export function Character({action, frame, speaking, beat=0, progress=0, mouthOpe
       <g transform={`translate(0 ${m.breath})`}>
         {/* Original torso extends beneath pivoting sleeves so no shoulder gaps appear. */}
         <path d="M84 234 Q140 198 203 232 L204 407 L76 407Z" fill="#242426" stroke={ink} strokeWidth={5}/>
-        <Arm side="left" angle={m.armLeft} point={false}/>
-        <Arm side="right" angle={m.armRight} point={action==='point'||action==='rise'}/>
+        <Arm side="left" angle={m.armLeft}/>
+        <Arm side="right" angle={m.armRight}/>
         {part('torso',73,195,139,230)}
         <g transform={`rotate(${m.head} 143 195)`}>
           {part('head',40,12,205,193)}
